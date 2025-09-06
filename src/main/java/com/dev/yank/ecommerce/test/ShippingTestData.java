@@ -1,4 +1,4 @@
-package com.dev.yank.ecommerce.testdata;
+package com.dev.yank.ecommerce.test;
 
 import com.dev.yank.ecommerce.dto.AddressDTO;
 import com.dev.yank.ecommerce.dto.ParcelDTO;

@@ -2,7 +2,7 @@ package com.dev.yank.ecommerce.controller;
 
 import com.dev.yank.ecommerce.dto.ShipmentRequestDTO;
 import com.dev.yank.ecommerce.services.ShippingService;
-import com.dev.yank.ecommerce.testdata.ShippingTestData;
+import com.dev.yank.ecommerce.test.ShippingTestData;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

@@ -8,10 +8,10 @@ import org.springframework.context.annotation.PropertySource;
 @Configuration
 public class PayPalConfig {
 
-    @Value("${paypal.client-id}")
+    @Value("${PAYPAL_CLIENT_ID}")
     private String clientId;
 
-    @Value("${paypal.secret}")
+    @Value("${PAYPAL_SECRET_KEY}")
     private String secret;
 
     public String getClientId() {
