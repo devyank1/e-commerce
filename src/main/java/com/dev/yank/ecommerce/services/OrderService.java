@@ -18,12 +18,10 @@ public class OrderService {
     // Injection
     private final OrderRepository orderRepository;
     private final OrderMapper orderMapper;
-    private final KafkaProducerService kafkaProducerService;
 
-    public OrderService(OrderRepository orderRepository, OrderMapper orderMapper, KafkaProducerService kafkaProducerService) {
+    public OrderService(OrderRepository orderRepository, OrderMapper orderMapper) {
         this.orderRepository = orderRepository;
         this.orderMapper = orderMapper;
-        this.kafkaProducerService = kafkaProducerService;
     }
 
     // Methods
@@ -44,9 +42,6 @@ public class OrderService {
         Order order = orderMapper.toEntity(newOrderDTO);
         Order savedOrder = orderRepository.save(order);
 
-        // Send event to Kafka
-        kafkaProducerService.sendOrderEvent(savedOrder.getId().toString());
-
         return orderMapper.toDTO(savedOrder);
     }
 
@@ -56,8 +51,6 @@ public class OrderService {
 
         existingOrder.setOrderStatus(OrderStatus.CANCELLED);
         Order cancelledOrder = orderRepository.save(existingOrder);
-
-        kafkaProducerService.sendOrderEvent("Order " + id + " was CANCELLED.");
 
         return orderMapper.toDTO(cancelledOrder);
     }
