@@ -9,7 +9,7 @@ services:
       KC_HTTP_RELATIVE_PATH: /
       KC_HOSTNAME_ADMIN: localhost
       KC_HOSTNAME: localhost
-      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN: yank
       KEYCLOAK_ADMIN_PASSWORD: admin
     ports:
-      - "8080:8080"
+      - "8090:8080"
