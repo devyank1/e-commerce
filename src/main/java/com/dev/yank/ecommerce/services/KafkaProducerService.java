@@ -8,8 +8,8 @@ public class KafkaProducerService {
 
     private final KafkaTemplate<String, String> kafkaTemplate;
 
-    public KafkaProducerService(KafkaTemplate<String, String> kafkaTemplate) {
-        this.kafkaTemplate = kafkaTemplate;
+    public KafkaProducerService(KafkaTemplate<String, String> kafkaService) {
+        this.kafkaTemplate = kafkaService;
     }
 
     public void sendOrderEvent(String orderId) {
